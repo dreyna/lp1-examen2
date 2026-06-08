@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ventas</title>
+    <link rel="stylesheet" th:href="@{/css/producto.css}">
+</head>
+<body>
+<h2>Gestión de Productos</h2>
+<hr>
+<button onclick="abrirModal()">Nuevo Produto</button>
+<table>
+    <head>
+        <tr>
+            <th>ID</th>
+            <th>PRODUCTO</th>
+            <th>PRECIO</th>
+            <th>CATEGORIA</th>
+            <th>PROVEEDOR</th>
+            <th>ACCIONES</th>
+        </tr>
+    </head>
+    <tbody id="tablaProductos"></tbody>
+</table>
+<div id="modalProducto" class="modal">
+    <div class="modal-content">
+        <span class="cerrar" onclick="cerrarModal()">x</span>
+        <h3 id="tituloModal">Nuevo Producto</h3>
+        <input type="hidden" id="idProducto">
+
+        <label>Producto</label>
+        <input type="text" class="caja" id="nombre" step="0.01">
+
+        <label>Precio</label>
+        <input type="number" class="caja" id="precio">
+
+        <label>Categoria</label>
+        <select id="categoria" class="caja">
+            <option value="">Seleccione Categoría</option>
+            <option th:each="cat :${categorias}" th:value="${cat.id}" th:text="${cat.nombre}"></option>
+        </select>
+
+        <label>Proveedor</label>
+        <select id="proveedor" class="caja">
+            <option value="">Seleccione Proveedor</option>
+            <option th:each="prov :${proveedores}" th:value="${prov.id}" th:text="${prov.nombre}"></option>
+        </select>
+
+        <button onclick="guardarProducto()">Guardar</button>
+    </div>
+</div>
+<script th:src="@{/js/producto.js}"></script>
+</body>
+</html>
